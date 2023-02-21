@@ -15,13 +15,30 @@ TODO: repository template info
 * Source files must be uploaded to [Git LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github).
 * There must be exactly one source file per dataset (either triples, graphs, or quads).
 * The source file must be a `.tar.gz` archive, with a specific directory structure, as outlined below.
+* The archive can contain **either** only stream element files (flat file structure), **or** stream element files grouped into directories.
+* When grouping files into directories:
+  * All files must be placed in some directory (no files in the root of the archive are allowed).
+  * There can be at most four levels of directories below the the root of the archive.
+  * The directories must be named in a lexicographic order and contain stream element files ordered lexicographically. For example, directory `01` can contain files from 0000000001 to 0000001000, and directory 02 files from 0000001001 to 0000002000.
 
 ### Graph stream format
 In the graph stream format, every stream element is an RDF dataset, and every RDF dataset corresponds to exactly one file. In the dataset there must be exactly one named RDF graph pair `<n, G>`, where `G` is an RDF graph, and `n` is the graph name. Apart from graph `G`, the RDF dataset may contain any number of triples in the default graph. If the stream is a timestamped stream, then the default graph must include exactly one timestamp triple `<n, p, t>`, where `p` is the designated timestamp property, as specified in metadata.
 
-* ``
+*Note: the above format specification is meant to be compatible with the draft [RSP Data model](https://streamreasoning.org/RSP-QL/Abstract%20Syntax%20and%20Semantics%20Document/), when the stream is timestamped.*
 
-TODO: example graph dataset -> link
+In both cases, the files must be named in the same manner, starting from `0000000001.trig`, and named sequentially up to `X.trig`, where `X` is the number of stream elements in the dataset. All numbers must be zero-padded to exactly ten digits. The files must be in the TriG format, or in the TriG-star format, if the dataset uses RDF-star.
+
+**Example 1: flat file structure:**
+* `0000000001.trig`
+* `0000000002.trig`
+* ...
+* `0000431255.trig`
+
+**Example 2: files in directories:**
+
+TODO: example timestamp graph dataset -> link
+
+TODO: example non-timestamp graph dataset -> link
 
 ### Quad stream format
 
