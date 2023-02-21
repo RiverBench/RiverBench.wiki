@@ -14,6 +14,8 @@ TODO
 * `metadata.ttl` – describes the dataset in a machine-readable manner. See the [metadata wiki page](metadata) for more details.
 * `README.md` – briefly summarizes your dataset. See the [section on README structure below](#readme-structure).
 
+You can also add more files and directories (like `.gitignore`, etc.) to the repository.
+
 ## Source files
 * Source files must be uploaded to [Git LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github).
 * There must be exactly one source file per dataset (either triples, graphs, or quads).
