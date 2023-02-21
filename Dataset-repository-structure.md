@@ -17,6 +17,7 @@ TODO: repository template info
 * The source file must be a `.tar.gz` archive, with a specific directory structure, as outlined below.
 
 ### Graph stream format
+In the graph stream format, every stream element is an RDF dataset, and every RDF dataset corresponds to exactly one file. In the dataset there must be exactly one named RDF graph pair `<n, G>`, where `G` is an RDF graph, and `n` is the graph name. Apart from graph `G`, the RDF dataset may contain any number of triples in the default graph. If the stream is a timestamped stream, then the default graph must include exactly one timestamp triple `<n, p, t>`, where `p` is the designated timestamp property, as specified in metadata.
 
 * ``
 
