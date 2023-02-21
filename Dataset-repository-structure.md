@@ -9,9 +9,16 @@ TODO: repository template info
 * `ci-params.yaml` – ???
 * `LICENSE` – specifies the license for the dataset.
 * `metadata.ttl` – describes the dataset in a machine-readable manner. See the [metadata wiki page](metadata) for more details.
-* `README.md` – briefly summarizes your dataset. See the section on README structure below.
+* `README.md` – briefly summarizes your dataset. See the [section on README structure below](#readme-structure).
+
+## Source files
+* Source files must be uploaded to [Git LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github).
+* There must be exactly one source file per dataset (either triples, graphs, or quads).
+* The source file must be a `.tar.gz` archive, with a specific directory structure, as outlined below.
 
 ### Graph stream format
+
+* ``
 
 TODO: example graph dataset -> link
 
