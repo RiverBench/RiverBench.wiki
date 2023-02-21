@@ -1,4 +1,7 @@
-TODO: repository template info
+TODO: overview
+
+## Repository template
+TODO
 
 ## Overall file structure
 * `.github/` – the directory with CI configuration needed to package and publish your dataset. You don't need to change anything there.
@@ -44,6 +47,7 @@ TODO: repository template info
   * `0000201899.ttl`
 
 ### Graph stream format
+
 In the graph stream format, every stream element is an RDF dataset, and every RDF dataset corresponds to exactly one file. In the dataset there must be exactly one named RDF graph pair `<n, G>`, where `G` is an RDF graph, and `n` is the graph name. Apart from graph `G`, the RDF dataset may contain any number of triples in the default graph. If the stream is a timestamped stream, then the default graph must include exactly one timestamp triple `<n, p, t>`, where `p` is the designated timestamp property, as specified in metadata.
 
 *Note: the above format specification is meant to be compatible with the draft [RSP Data model](https://streamreasoning.org/RSP-QL/Abstract%20Syntax%20and%20Semantics%20Document/), when the stream is timestamped.*
@@ -56,9 +60,21 @@ TODO: example non-timestamp graph dataset -> link
 
 ### Quad stream format
 
+In the quad stream format, every stream element is an RDF dataset, and every RDF dataset corresponds to exactly one file. In the dataset there can be zero or more named RDF graphs, and the default graph (which may be empty).
+
+*Note: the above format specification is meant to cover all valid [RDF 1.1 datasets](https://www.w3.org/TR/rdf11-concepts/#section-dataset). Because of this, a completely empty file is also a valid stream element.*
+
+The files must be in the TriG format, or in the TriG-star format, if the dataset uses RDF-star. The extensions of the files must be `.trig`.
+
 TODO: example quad dataset -> link
 
 ### Triple stream format
+
+In the triple stream format, every stream element is an RDF graph, and every RDF graph corresponds to exactly one file.
+
+*Note: the above format specification is meant to cover all valid [RDF 1.1 graphs](https://www.w3.org/TR/rdf11-concepts/#dfn-rdf-graph). Because of this, a completely empty file is also a valid stream element.*
+
+The files must be in the Turtle format, or in the Turtle-star format, if the dataset uses RDF-star. The extensions of the files must be `.ttl`.
 
 TODO: example triple dataset -> link
 
