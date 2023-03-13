@@ -8,7 +8,7 @@ TODO
 * `data/` – the directory that contains the source data for your dataset. **Exactly one** source file must be provided (either triples, graphs, or quads).
   * `graphs.tar.gz` – stored in Git LFS, the source archive in the [graph stream format (see below)](#graph-stream-format).
   * `quads.tar.gz` – stored in Git LFS, the source archive in the [quad stream format (see below)](#quad-stream-format).
-  * `triples.tar.gz` – stored in Git LFS, the source archive in the [graph stream format (see below)](#triple-stream-format).
+  * `triples.tar.gz` – stored in Git LFS, the source archive in the [triple stream format (see below)](#triple-stream-format).
 * `ci-params.yaml` – ???
 * `LICENSE` – specifies the license for the dataset.
 * `metadata.ttl` – describes the dataset in a machine-readable manner. See the [metadata wiki page](metadata) for more details.
