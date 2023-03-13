@@ -72,7 +72,7 @@ TODO: example quad dataset -> link
 
 ### Triple stream format
 
-In the triple stream format, every stream element is an RDF graph, and every RDF graph corresponds to exactly one file.
+In the triple stream format, every stream element is an unnamed (default) RDF graph, and every RDF graph corresponds to exactly one file.
 
 *Note: the above format specification is meant to cover all valid [RDF 1.1 graphs](https://www.w3.org/TR/rdf11-concepts/#dfn-rdf-graph). Because of this, a completely empty file is also a valid stream element.*
 
