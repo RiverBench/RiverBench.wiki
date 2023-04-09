@@ -85,7 +85,7 @@ In the graph stream format, every stream element is an RDF dataset, and every RD
 
 *Note: the above format specification is meant to be compatible with the draft [RSP Data model](https://streamreasoning.org/RSP-QL/Abstract%20Syntax%20and%20Semantics%20Document/), when the stream is timestamped.*
 
-The files must be in the TriG format, or in the TriG-star format, if the dataset uses RDF-star. The extensions of the files must be `.trig`.
+The files must be in the RDF 1.1 TriG format, or in the TriG-star format, if the dataset uses RDF-star. The extensions of the files must be `.trig`. The files must be encoded in UTF-8.
 
 TODO: example timestamp graph dataset -> link
 
@@ -97,7 +97,7 @@ In the quad stream format, every stream element is an RDF dataset, and every RDF
 
 *Note: the above format specification is meant to cover all valid [RDF 1.1 datasets](https://www.w3.org/TR/rdf11-concepts/#section-dataset). Because of this, a completely empty file is also a valid stream element.*
 
-The files must be in the TriG format, or in the TriG-star format, if the dataset uses RDF-star. The extensions of the files must be `.trig`.
+The files must be in the RDF 1.1 TriG format, or in the TriG-star format, if the dataset uses RDF-star. The extensions of the files must be `.trig`. The files must be encoded in UTF-8.
 
 TODO: example quad dataset -> link
 
@@ -107,7 +107,7 @@ In the triple stream format, every stream element is an unnamed (default) RDF gr
 
 *Note: the above format specification is meant to cover all valid [RDF 1.1 graphs](https://www.w3.org/TR/rdf11-concepts/#dfn-rdf-graph). Because of this, a completely empty file is also a valid stream element.*
 
-The files must be in the Turtle format, or in the Turtle-star format, if the dataset uses RDF-star. The extensions of the files must be `.ttl`.
+The files must be in the RDF 1.1 Turtle format, or in the Turtle-star format, if the dataset uses RDF-star. The extensions of the files must be `.ttl`. The files must be encoded in UTF-8.
 
 TODO: example triple dataset -> link
 
