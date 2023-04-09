@@ -9,7 +9,6 @@ TODO
   * `graphs.tar.gz` – stored in Git LFS, the source archive in the [graph stream format (see below)](#graph-stream-format).
   * `quads.tar.gz` – stored in Git LFS, the source archive in the [quad stream format (see below)](#quad-stream-format).
   * `triples.tar.gz` – stored in Git LFS, the source archive in the [triple stream format (see below)](#triple-stream-format).
-* `ci-params.yaml` – ???
 * `LICENSE` – specifies the license for the dataset.
 * `metadata.ttl` – describes the dataset in a machine-readable manner. See the [metadata wiki page](metadata) for more details.
 * `README.md` – briefly summarizes your dataset. See the [section on README structure below](#readme-structure).
@@ -20,13 +19,11 @@ You can also add more files and directories (like `.gitignore`, etc.) to the rep
 * Source files must be uploaded to [Git LFS](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github).
 * There must be exactly one source file per dataset (either triples, graphs, or quads).
 * The source file must be a `.tar.gz` archive, with a specific directory structure, as outlined below.
-* The archive can contain **either** only stream element files (flat file structure), **or** stream element files grouped into directories.
+* The archive can contain either only stream element files (flat file structure), or stream element files grouped into directories.
 * The file extension depends on the stream type. See subsections below for more details.
 * In both cases (flat file structure, and directory structure), the files must be named in the same manner, starting from `0000000000.Y`, and named sequentially up to `X.Y`, where `X + 1` is the number of stream elements in the dataset, and Y is the file extension. All numbers must be zero-padded to exactly ten digits.
-* When grouping files into directories:
-  * All files must be placed in some directory (no files in the root of the archive are allowed).
-  * There can be at most four levels of directories below the the root of the archive.
-  * The directories must be named in a lexicographic order and contain stream element files ordered lexicographically. For example, directory `00` can contain files from `0000000000` to `0000000999`, and directory `01` files from `0000001000` to `0000001999`.
+* **Important!** All files must be stored in the tar **sequentially in lexicographic order**. This is different to what the tar command usually does on Linux (order of files is random). See the [creating a source archive](#creating-source-archive) section below for more details.
+* There are no special rules for grouping files into directories – but examples of what would work are presented below.
 
 **Example 1: flat file structure, graph stream, 431256 elements:**
 * `0000000000.trig`
@@ -47,6 +44,30 @@ You can also add more files and directories (like `.gitignore`, etc.) to the rep
   * `0000201001.ttl`
   * ...
   * `0000201899.ttl`
+
+**Example 3: files in nested directories, triple stream, 201900 elements:**
+* `00/`
+  * `00/`
+    * `0000000000.ttl`
+    * ...
+    * `0000000099.ttl`
+  * `99/`
+    * `0000009900.ttl`
+    * ...
+    * `0000009999.ttl`
+* ...
+* `20/`
+  * ...
+  * `18/`
+    * `0000201800.ttl`
+    * ...
+    * `0000201899.ttl`
+
+### Creating a source archive
+
+The stream element files must be stored in the source archive sequentially, so that the archive can be processed by the CI jobs in a streaming manner, speeding up packaging and validation.
+
+Let's say you have a directory named "dataset" with the 
 
 ### Graph stream format
 
