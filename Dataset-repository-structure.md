@@ -23,7 +23,7 @@ You can also add more files and directories (like `.gitignore`, etc.) to the rep
 * The file extension depends on the stream type. See subsections below for more details.
 * In both cases (flat file structure, and directory structure), the files must be named in the same manner, starting from `0000000000.Y`, and named sequentially up to `X.Y`, where `X + 1` is the number of stream elements in the dataset, and Y is the file extension. All numbers must be zero-padded to exactly ten digits.
 * **Important!** All files must be stored in the tar **sequentially in lexicographic order**. This is different to what the tar command usually does on Linux (order of files is random). See the [creating a source archive](#creating-source-archive) section below for more details.
-* There are no special rules for grouping files into directories – but examples of what would work are presented below.
+* There are no special rules for grouping files into directories – but examples of what would work are presented below. It is recommended to have at most ~1000 files per directory to avoid issues with filesystems and file browsers.
 
 **Example 1: flat file structure, graph stream, 431256 elements:**
 * `0000000000.trig`
