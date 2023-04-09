@@ -67,7 +67,17 @@ You can also add more files and directories (like `.gitignore`, etc.) to the rep
 
 The stream element files must be stored in the source archive sequentially, so that the archive can be processed by the CI jobs in a streaming manner, speeding up packaging and validation.
 
-Let's say you have a directory named "dataset" with the 
+Let's say you have a directory named "dataset" with .ttl files (possibly in nested directories) that you want to add to the archive. On Linux you can run:
+```sh
+find dataset -type f | sort | tar -T - -czf triples.tar.gz
+```
+
+You can then verify that the files were stored sequentially in the tar by running:
+```sh
+tar -tzvf triples.tar.gz
+```
+
+You should see a list of files in the archive, in lexicographic order.
 
 ### Graph stream format
 
